@@ -1,0 +1,9 @@
+{
+  "name": "invoice-reader-agent",
+  "version": "1.0.0",
+  "description": "AI agent that reads invoices, checks the maths and makes a table",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
