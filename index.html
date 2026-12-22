@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice reader agent</title>
+<meta name="description" content="Reads invoices from PDFs and photos, checks the maths and makes a table for Excel. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Invoice reader</a><div class="acts"><button id="who" type="button">Reads with: <b>built-in rules</b></button><button id="other" type="button" hidden>Read another one</button></div></header>
+<section id="hero">
+  <div><h1>Give it the invoice. It does the typing, and the checking.</h1><p>The agent reads PDFs and photos, marks where it found each number and recalculates everything. If something does not add up, it tells you before you pay.</p>
+    <label id="drop"><input type="file" id="file" accept="application/pdf,image/png,image/jpeg,image/webp" multiple><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.500 9L12 4.500 16.500 9M4 15v5h16v-5"/></svg><span><b>Choose or drop invoices</b>PDF, JPG or PNG. They stay on your computer.</span></label><p id="error" role="alert"></p></div>
+  <div class="pile" role="group" aria-label="Examples"><button type="button" data-s="neem-stationers.pdf"><img src="samples/neem-stationers-small.jpg" alt="" width="460" height="529"><span>A normal PDF</span></button><button type="button" data-s="karakoram-hosting.pdf"><img src="samples/karakoram-hosting-small.jpg" alt="" width="460" height="529"><span>A PDF with a mistake</span></button><button type="button" data-s="shalimar-photo.jpg"><img src="samples/shalimar-photo-small.jpg" alt="" width="460" height="466"><span>A photo</span></button></div>
+</section>
+<main id="desk" hidden>
+  <div id="paper"><div id="pages"></div><div id="beam" hidden></div></div>
+  <div id="side"><div id="say" aria-live="polite"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><g class="eyes"><ellipse cx="21" cy="28" rx="4" ry="5.500"/><ellipse cx="39" cy="28" rx="4" ry="5.500"/></g><path class="m" d="M22 41q8 5 16 0"/></svg><div><b id="now"></b><ol id="log"></ol></div></div>
+    <div id="card"><div id="fields"></div><div class="scroll"><table id="rows"></table></div><h2>Checks</h2><ul id="checks"></ul><div class="row"><button id="keep" class="main" type="button" disabled>Add to my list</button><span id="hint"></span></div></div></div>
+</main>
+<section id="ledger" hidden><div class="lh"><h2>My list</h2><span id="sum"></span><button type="button" id="csv">Save for Excel</button><button type="button" id="csv2">Save all lines</button><button type="button" id="clear">Empty the list</button></div><div class="scroll"><table><thead><tr><th>From</th><th>Number</th><th>Date</th><th>Due</th><th class="n">Tax</th><th class="n">Total</th><th>Result</th><th></th></tr></thead><tbody id="list"></tbody></table></div></section>
+<dialog id="settings"><form method="dialog"><h2>Who reads the invoice?</h2><p>The built-in rules know the usual forms. A model also understands unusual ones. The maths is checked in both cases, and a model may only use numbers that stand on the paper.</p><label>Use<select id="preset"><option value="">Built-in rules</option></select></label>
+  <div id="model" hidden><label>Address<input id="base" spellcheck="false" autocomplete="off"></label><label>Model<input id="mname" spellcheck="false" autocomplete="off"></label><label id="keyrow">API key<input id="key" type="password" autocomplete="off"></label><p class="note">The text of the invoice is sent to this address. The key stays in this tab and is gone when you close it.</p></div>
+  <div class="row"><button type="button" id="try" hidden>Test the model</button><span id="tryout" role="status"></span><button class="main" value="ok">Save</button></div></form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
